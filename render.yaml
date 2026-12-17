@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: tela-remota
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ACCESS_PASSWORD
+        sync: false

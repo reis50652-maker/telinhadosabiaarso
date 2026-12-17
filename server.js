@@ -3,6 +3,8 @@
 const express = require("express");
 const http = require("http");
 const crypto = require("crypto");
+const path = require("path");
+const fs = require("fs");
 const { WebSocketServer } = require("ws");
 
 const PORT = process.env.PORT || 3000;
@@ -17,7 +19,23 @@ if (!PASSWORD) {
 
 const app = express();
 app.disable("x-powered-by");
-app.use(express.static("public"));
+// Aceita os arquivos tanto dentro da pasta "public" quanto soltos na raiz
+// (acontece quando se envia os arquivos um por um pelo site do GitHub).
+const WEB_FILES = ["index.html", "app.js", "style.css", "manifest.json", "sw.js", "icon-192.png", "icon-512.png"];
+const PUBLIC_DIR = fs.existsSync(path.join(__dirname, "public", "index.html")) ? path.join(__dirname, "public") : __dirname;
+if (!fs.existsSync(path.join(PUBLIC_DIR, "index.html"))) {
+  console.error("❌ index.html não encontrado. Envie index.html, app.js, style.css, manifest.json, sw.js e os icones.");
+}
+app.get("/", (req, res) => {
+  const f = path.join(PUBLIC_DIR, "index.html");
+  if (fs.existsSync(f)) return res.sendFile(f);
+  res.status(500).send("Faltou o arquivo index.html no GitHub. Envie todos os arquivos da pasta public e publique de novo.");
+});
+app.get("/:file", (req, res, next) => {
+  if (!WEB_FILES.includes(req.params.file)) return next();
+  const f = path.join(PUBLIC_DIR, req.params.file);
+  fs.existsSync(f) ? res.sendFile(f) : next();
+});
 
 // Servidores usados para furar firewall/roteador (STUN grátis + TURN opcional)
 app.get("/config", (req, res) => {

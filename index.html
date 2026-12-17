@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>Tela Remota</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main id="home" class="card">
+    <h1>Tela Remota</h1>
+    <p class="muted">Transmita a tela de um aparelho e assista em outro, de qualquer lugar.</p>
+
+    <label>Código da sala
+      <input id="room" placeholder="ex: minha-sala-123" autocomplete="off" autocapitalize="off" />
+    </label>
+    <label id="pwLabel">Senha
+      <input id="password" type="password" placeholder="senha de acesso" autocomplete="current-password" />
+    </label>
+
+    <div class="row">
+      <button id="btnWatch" class="primary">▶ Assistir</button>
+      <button id="btnShare">🖥 Transmitir tela</button>
+    </div>
+    <p id="shareNote" class="note hidden">
+      Celulares (iPhone e Android) não conseguem <b>transmitir</b> a tela pelo navegador — só assistir.
+      Use um computador para transmitir.
+    </p>
+    <p id="homeMsg" class="error"></p>
+  </main>
+
+  <section id="stage" class="hidden">
+    <div id="videoWrap">
+      <video id="video" autoplay playsinline muted></video>
+      <div id="overlay">Aguardando…</div>
+    </div>
+
+    <div id="bar">
+      <span id="status" class="status">conectando…</span>
+      <label class="inline">Qualidade
+        <select id="quality">
+          <option value="480p30">480p · 30 fps (econômico)</option>
+          <option value="720p30">720p · 30 fps</option>
+          <option value="720p60">720p · 60 fps</option>
+          <option value="1080p30">1080p · 30 fps</option>
+          <option value="1080p60" selected>1080p · 60 fps (máx.)</option>
+        </select>
+      </label>
+      <label class="inline hidden" id="audioLabel"><input type="checkbox" id="audioToggle" /> Som</label>
+      <button id="btnMute" class="hidden">🔇 Ativar som</button>
+      <button id="btnFull">⛶ Tela cheia</button>
+      <button id="btnStop" class="danger">Sair</button>
+    </div>
+    <div id="stats" class="muted"></div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
